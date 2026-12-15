@@ -1,0 +1,26 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#10131f;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script></head>
+<body><script type="module">
+import * as THREE from 'three';
+const W=720,H=1280;
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(W,H);document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x10131f);
+const camera=new THREE.PerspectiveCamera(45,W/H,0.1,100);camera.position.set(0,2.2,8);camera.lookAt(0,0,0);
+scene.add(new THREE.AmbientLight(0xffffff,0.7));
+const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(4,6,5);scene.add(sun);
+const cube=new THREE.Mesh(new THREE.BoxGeometry(2,2,2),new THREE.MeshStandardMaterial({color:0xd93a2b,roughness:0.35}));
+cube.position.y=0.7;scene.add(cube);
+const ball=new THREE.Mesh(new THREE.SphereGeometry(0.85,48,32),new THREE.MeshStandardMaterial({color:0xf2b134,roughness:0.25,metalness:0.35}));
+ball.position.set(0,-1.55,0);scene.add(ball);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(14,14),new THREE.MeshStandardMaterial({color:0x232a3d}));
+ground.rotation.x=-Math.PI/2;ground.position.y=-2.45;scene.add(ground);
+window.renderFrame=(t)=>{
+  cube.rotation.y=t*Math.PI*2/5;cube.rotation.x=Math.sin(t*1.4)*0.35;
+  ball.position.x=Math.sin(t*Math.PI*2/5)*1.8;
+  ball.position.y=-1.55+Math.abs(Math.sin(t*Math.PI*2/5))*0.55;
+  renderer.render(scene,camera);
+};
+window.renderFrame(0);window.ready=true;
+</script></body></html>
